@@ -27,6 +27,7 @@ class DeviceType(Enum):
 RENOGY_BT_PREFIX = "BT-TH-"
 RENOGY_INVERTER_PREFIX = "RNGRIU"
 RENOGY_REGO_INVERTER_PREFIX = "BTRIC"
+RENOGY_RCC_PREFIX = "RNGRCC"
 SHUNT300_BT_PREFIX = "RTMShunt300"
 RIV4835CSH1S_MODEL = "RIV4835CSH1S"
 BATTERY_DEVICE_TYPE = DeviceType.BATTERY.value
@@ -51,11 +52,13 @@ SUPPORTED_BLE_NAME_PREFIXES = (
     RENOGY_BT_PREFIX,
     RENOGY_INVERTER_PREFIX,
     RENOGY_REGO_INVERTER_PREFIX,
+    RENOGY_RCC_PREFIX,   
     *RENOGY_BATTERY_PRO_PREFIXES,
     SHUNT300_BT_PREFIX,
 )
 _DEVICE_NAME_PREFIXES_BY_TYPE = {
     DeviceType.CONTROLLER.value: (RENOGY_BT_PREFIX,),
+    DeviceType.CONTROLLER.value: (RENOGY_BT_PREFIX,RENOGY_RCC_PREFIX,),
     DeviceType.DCC.value: (RENOGY_BT_PREFIX,),
     DeviceType.BATTERY.value: (RENOGY_BT_PREFIX, *RENOGY_BATTERY_PRO_PREFIXES),
     DeviceType.INVERTER.value: (RENOGY_INVERTER_PREFIX, RENOGY_REGO_INVERTER_PREFIX),
@@ -111,6 +114,8 @@ def identify_advertisement(
         return AdvertisementIdentity(True, DeviceType.INVERTER)
     if name.startswith(SHUNT300_BT_PREFIX):
         return AdvertisementIdentity(True, DeviceType.SHUNT300)
+    if name.startswith(RENOGY_RCC_PREFIX):
+        return AdvertisementIdentity(True, DeviceType.CONTROLLER)
     if name.startswith(BATTERY_RNGPRO_NAME_PREFIXES):
         variant = BATTERY_VARIANT_RNGPRO
     elif name.startswith(BATTERY_PRO_NAME_PREFIXES):
