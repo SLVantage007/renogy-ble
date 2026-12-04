@@ -1,6 +1,6 @@
 [project]
 name = "renogy-ble"
-version = "2.12.2"
+version = "2.12.2-dev"
 description = "A library for parsing Renogy BLE data"
 readme = "README.md"
 requires-python = '>=3.14'
@@ -26,9 +26,9 @@ dev = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/IAmTheMitchell/renogy-ble"
-"Bug Tracker" = "https://github.com/IAmTheMitchell/renogy-ble/issues"
-"Changelog" = "https://github.com/IAmTheMitchell/renogy-ble/blob/main/CHANGELOG.md"
+"Homepage" = "https://github.com/SLVantage007/renogy-ble"
+"Bug Tracker" = "https://github.com/SLVantage007/renogy-ble/issues"
+"Changelog" = "https://github.com/SLVantage007/renogy-ble/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["hatchling"]
